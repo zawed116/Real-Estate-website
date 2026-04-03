@@ -3,18 +3,18 @@ import { useState, useEffect } from "react";
 
 function Contact() {
   const location = useLocation();
-  const property = location.state; // Ye data wahan se aayega jab Modal se click hoga
+  const property = location.state; // Data received from previous page (e.g., when user clicks from modal)
 
-  // Form Fields aur Success Message ke liye State banayi hai
+  // State for form fields and success message handling
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     message: ""
   });
-  const [isSent, setIsSent] = useState(false); // Success message dikhane ke liye
+  const [isSent, setIsSent] = useState(false); // Controls success message visibility
 
-  // Jab property ka data pehli baar load ho, toh message field me default text daal do
+  // Prefill message field when property data is available
   useEffect(() => {
     if (property) {
       setFormData((prev) => ({
@@ -24,30 +24,31 @@ function Contact() {
     }
   }, [property]);
 
-  // Input change handle karne ka function
+  // Handle input field changes
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Form submit (Send button) handle karne ka function
+  // Handle form submission
   const handleSubmit = (e) => {
-    e.preventDefault(); // Page reload hone se rokta hai
+    e.preventDefault(); // Prevent page reload on form submit
     
-    // Yahan aap API call laga sakte ho data send karne ke liye
-    // Abhi ke liye hum sirf UI me success dikha rahe hain
+    // API call can be added here to send form data
     console.log("Sending Data:", formData);
 
-    setIsSent(true); // Success message on karo
+    setIsSent(true); // Trigger success state
 
-    // Form ko dobara clear kardo (Naya form ready ho jayega)
+    // Reset form fields after submission
     setFormData({
       name: "",
       email: "",
       phone: "",
-      message: property ? `Hi, I am interested in the ${property.bhk} property located at ${property.location}. Please provide more details.` : ""
+      message: property
+        ? `Hi, I am interested in the ${property.bhk} property located at ${property.location}. Please provide more details.`
+        : ""
     });
 
-    // 3 seconds baad success message gayab ho jayega
+    // Hide success message after 3 seconds
     setTimeout(() => {
       setIsSent(false);
     }, 3000);
@@ -56,7 +57,7 @@ function Contact() {
   return (
     <div className="pt-24 pb-12 px-4 md:px-8 max-w-6xl mx-auto min-h-screen">
       
-      {/* Header */}
+      {/* Header Section */}
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">Contact Us</h1>
         <p className="text-gray-500 mt-2">Get in touch with our experts for your dream home.</p>
@@ -64,14 +65,14 @@ function Contact() {
 
       <div className="flex flex-col md:flex-row gap-8">
         
-        {/* Left Side: Property & Agent Details (Agar Property select ki gayi hai) */}
+        {/* Left Section: Displays selected property and agent details */}
         <div className="flex-1">
           {property ? (
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-100 dark:border-gray-700 h-full">
               
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Selected Property</h2>
               
-              {/* Property Mini Card */}
+              {/* Property Preview Card */}
               <div className="flex gap-4 mb-6 pb-6 border-b border-gray-100 dark:border-gray-700">
                 <img 
                   src={property.image} 
@@ -85,7 +86,7 @@ function Contact() {
                 </div>
               </div>
 
-              {/* Agent Details */}
+              {/* Agent Information */}
               {property.agent ? (
                 <div>
                   <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Your Assigned Agent</h2>
@@ -107,25 +108,25 @@ function Contact() {
                   </div>
                 </div>
               ) : (
-                <p className="text-gray-500">No specific agent assigned. Our support team will assist you.</p>
+                <p className="text-gray-500">No agent assigned. Our support team will assist you.</p>
               )}
 
             </div>
           ) : (
-            // Agar bina property select kiye koi direct /contact par aata hai
+            // Fallback UI when no property is selected
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-100 dark:border-gray-700 h-full flex flex-col justify-center text-center">
               <span className="text-4xl mb-4">🏢</span>
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">General Inquiry</h2>
-              <p className="text-gray-500">You haven't selected a specific property. Fill the form to reach our general support team!</p>
+              <p className="text-gray-500">No property selected. Submit the form to contact our support team.</p>
             </div>
           )}
         </div>
 
-        {/* Right Side: Contact Form */}
+        {/* Right Section: Contact Form */}
         <div className="flex-1 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-8 border border-gray-100 dark:border-gray-700 relative">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Send a Message</h2>
           
-          {/* ✅ Success Message Alert */}
+          {/* Success Alert Message */}
           {isSent && (
             <div className="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-center font-bold animate-fadeIn">
               ✅ Message Sent Successfully!
@@ -145,6 +146,7 @@ function Contact() {
                 className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400" 
               />
             </div>
+
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
               <input 
@@ -157,6 +159,7 @@ function Contact() {
                 className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400" 
               />
             </div>
+
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
               <input 
@@ -169,6 +172,7 @@ function Contact() {
                 className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400" 
               />
             </div>
+
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
               <textarea 

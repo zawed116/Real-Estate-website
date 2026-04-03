@@ -2,16 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom"; 
 
 const sliderImages = [
-  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80", // Modern House
-  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80", // Luxury Villa
-  "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80", // Sea View Flat
-  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80", // Penthouse
-  "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80", // Farmhouse
-  "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80", // Modern Interior
-  "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=80", // Mountain House
-  "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80", // Kitchen/Interior
-  "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80", // Traditional Courtyard
-  "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80"  // Modern Loft
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80", 
+  "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80", 
+  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80", 
+  "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80", 
+  "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=80", 
+  "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80", 
+  "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80", 
+  "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=80"  
 ];
 
 // ✅ 16 Properties Unified Data with Agent Details
@@ -102,7 +102,7 @@ function Home() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* YAHAN DEKHO: slice(0,4) lagaya hai taaki Home page pe sirf 4 dikhein */}
+          {/* Limit displayed properties to first 4 items for Home page preview */}
           {propertiesData.slice(0, 4).map((property) => (
             <div 
               key={property.id} 
@@ -174,7 +174,7 @@ function Home() {
                 <span className="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">Available</span>
               </div>
 
-              {/* Sirf Property Specs */}
+              {/* only Property Specs */}
               <div className="grid grid-cols-3 gap-2 my-4 border-y border-gray-100 py-3">
                 <div className="text-center border-r border-gray-100">
                   <p className="text-gray-500 text-xs mb-1">Type</p>
@@ -195,7 +195,7 @@ function Home() {
                 <p className="text-gray-600 text-sm leading-relaxed">{selectedProperty.description}</p>
               </div>
 
-              {/* Action Buttons: Contact Agent par click karte hi /contact par pahuchega */}
+              {/* Action Buttons: Navigates to /contact page when "Contact Agent" is clicked */}
               <div className="flex gap-3 mt-4">
                 <Link 
                   to="/contact"

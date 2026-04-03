@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PropertyCard from "../components/PropertyCard";
 
-// ✅ Yahan bhi 16 Unified Data hai with Agent Details
+// Dataset includes 16 properties with associated agent information
 const propertiesData = [
   { id: 1, title: "Ultra Luxury Villa", price: 35000000, location: "Vasant Vihar, Delhi", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80", bhk: "5 BHK Villa", bedrooms: 5, bathrooms: 5, area: "4500 sq.ft", description: "Premium ultra-luxury villa in South Delhi with a private pool and modern architecture.", agent: { name: "Rahul Sharma", phone: "+91 98765 43210", email: "rahul@estate.com", photo: "https://randomuser.me/api/portraits/men/32.jpg" } },
   { id: 2, title: "Sea-Facing Modern Flat", price: 45000000, location: "Bandra West, Mumbai", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80", bhk: "4 BHK Flat", bedrooms: 4, bathrooms: 4, area: "2200 sq.ft", description: "Experience the ultimate sea view from this modern Bandra apartment. Fully furnished.", agent: { name: "Sneha Desai", phone: "+91 87654 32109", email: "sneha@estate.com", photo: "https://randomuser.me/api/portraits/women/44.jpg" } },
