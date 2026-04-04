@@ -26,7 +26,14 @@ function Navbar() {
   return (
     <nav className="fixed w-full top-0 z-50 bg-white dark:bg-gray-900 text-black dark:text-white shadow-md">
       <div className="flex justify-between items-center px-4 md:px-8 py-4">
-        <h1 className="text-xl md:text-2xl font-bold">🏡 LuxuryNest</h1>
+      <h1 className="text-xl md:text-2xl font-bold flex items-center gap-2">
+      <img 
+  src="/images/design.jpg" 
+  alt="Logo" 
+  className="w-10 h-10 rounded-full object-cover border-2 border-gray-200 dark:border-gray-700 shadow-sm" 
+/>
+  LuxuryNest
+</h1>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex space-x-6 items-center">

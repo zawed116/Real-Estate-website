@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PropertyCard from "../components/PropertyCard";
 
-// Dataset includes 16 properties with associated agent information
+// Dataset includes 16 properties with BHK and agent details
 const propertiesData = [
   { id: 1, title: "Ultra Luxury Villa", price: 35000000, location: "Vasant Vihar, Delhi", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80", bhk: "5 BHK Villa", bedrooms: 5, bathrooms: 5, area: "4500 sq.ft", description: "Premium ultra-luxury villa in South Delhi with a private pool and modern architecture.", agent: { name: "Rahul Sharma", phone: "+91 98765 43210", email: "rahul@estate.com", photo: "https://randomuser.me/api/portraits/men/32.jpg" } },
   { id: 2, title: "Sea-Facing Modern Flat", price: 45000000, location: "Bandra West, Mumbai", image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80", bhk: "4 BHK Flat", bedrooms: 4, bathrooms: 4, area: "2200 sq.ft", description: "Experience the ultimate sea view from this modern Bandra apartment. Fully furnished.", agent: { name: "Sneha Desai", phone: "+91 87654 32109", email: "sneha@estate.com", photo: "https://randomuser.me/api/portraits/women/44.jpg" } },
@@ -35,7 +35,7 @@ function Properties() {
   return (
     <div className="pt-24 pb-12 px-4 md:px-8 max-w-7xl mx-auto min-h-screen">
       <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">Explore Properties</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white uppercase tracking-tight">Explore Properties</h1>
         <p className="text-gray-500 mt-2">Find the perfect home that fits your lifestyle and budget.</p>
       </div>
 
@@ -52,7 +52,7 @@ function Properties() {
 
         <div className="w-full md:w-1/2 flex flex-col">
           <div className="flex justify-between mb-2">
-            <span className="text-sm font-semibold text-gray-600 dark:text-gray-300">Price Range</span>
+            <span className="text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-widest">Price Range</span>
             <span className="text-sm font-bold text-yellow-500">
               Upto ₹{Number(maxPrice).toLocaleString('en-IN')}
             </span>
@@ -77,7 +77,7 @@ function Properties() {
         </div>
       ) : (
         <div className="text-center py-20">
-          <h2 className="text-2xl font-bold text-gray-700 dark:text-gray-300">No properties found! 🏡</h2>
+          <h2 className="text-2xl font-bold text-gray-700 dark:text-gray-300 uppercase">No properties found! 🏡</h2>
         </div>
       )}
     </div>
